@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Border Security Surveillance System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0b1c2d;
+            color: white;
+            margin: 0;
+        }
+        header {
+            background: #122f4a;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .container {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #163b5c;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+        }
+        .status-safe {
+            color: lightgreen;
+        }
+        .status-warning {
+            color: orange;
+        }
+        .status-danger {
+            color: red;
+            font-weight: bold;
+        }
+        button {
+            background: red;
+            border: none;
+            padding: 10px;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #122f4a;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    AI Border Security Surveillance Dashboard
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Live Surveillance Status</h3>
+        <p>Camera Feed: ACTIVE</p>
+        <p>Thermal Sensor: ACTIVE</p>
+        <p>Motion Sensors: ACTIVE</p>
+    </div>
+
+    <div class="card">
+        <h3>Weapon Concealment Detection</h3>
+        <p>Detected Probability:</p>
+        <h2 id="weaponStatus" class="status-safe">Low (12%)</h2>
+    </div>
+
+    <div class="card">
+        <h3>Anomaly Detection</h3>
+        <p>Movement Pattern:</p>
+        <h2 id="anomalyStatus" class="status-safe">Normal</h2>
+    </div>
+
+    <div class="card">
+        <h3>Threat Alert Panel</h3>
+        <p id="alertMessage">No threats detected</p>
+        <button onclick="generateAlert()">Scan Area</button>
+    </div>
+
+</div>
+
+<footer>
+     | Developed by AIML team
+</footer>
+
+<script>
+    function generateAlert() {
+        let weaponChance = Math.floor(Math.random() * 100);
+        let anomalyChance = Math.floor(Math.random() * 100);
+
+        let weaponStatus = document.getElementById("weaponStatus");
+        let anomalyStatus = document.getElementById("anomalyStatus");
+        let alertMessage = document.getElementById("alertMessage");
+
+        weaponStatus.innerText = weaponChance + "% Detected";
+        anomalyStatus.innerText = anomalyChance > 60 ? "Abnormal Movement" : "Normal";
+
+        if (weaponChance > 70 || anomalyChance > 60) {
+            weaponStatus.className = "status-danger";
+            anomalyStatus.className = "status-warning";
+            alertMessage.innerText = "⚠️ High Threat Detected! Security Alert Activated!";
+            alertMessage.style.color = "red";
+        } else {
+            weaponStatus.className = "status-safe";
+            anomalyStatus.className = "status-safe";
+            alertMessage.innerText = "Area Secure. No Threats Found.";
+            alertMessage.style.color = "lightgreen";
+        }
+    }
+</script>
+
+</body>
+</html>
